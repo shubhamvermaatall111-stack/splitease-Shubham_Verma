@@ -1,0 +1,298 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-lavender-50 text-ink-800 font-sans antialiased;
+    background-image: radial-gradient(at 12% 18%, rgba(244, 63, 111, 0.18) 0px, transparent 55%),
+      radial-gradient(at 88% 12%, rgba(168, 85, 247, 0.2) 0px, transparent 50%),
+      radial-gradient(at 70% 90%, rgba(251, 146, 60, 0.14) 0px, transparent 55%);
+    background-attachment: fixed;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink-900 tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+
+  /* Slim, on-brand scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-brand-200;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-300;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-400 ring-offset-2 ring-offset-lavender-50;
+  }
+}
+
+@layer components {
+  /* --- Surfaces ---------------------------------------------------------- */
+  .surface {
+    @apply rounded-2xl border border-white/70 bg-white/90 shadow-soft backdrop-blur-sm;
+  }
+
+  .surface-muted {
+    @apply rounded-2xl border border-brand-100 bg-brand-50/60;
+  }
+
+  /* Festive surface with a subtle gradient border glow */
+  .surface-festive {
+    @apply rounded-2xl border border-festive-100 bg-white shadow-glow-pink;
+  }
+
+  /* Gradient chip used for section / card headings */
+  .section-icon {
+    @apply flex h-9 w-9 items-center justify-center rounded-xl bg-festive-gradient text-white shadow-festive;
+  }
+
+  .section-icon-brand {
+    @apply flex h-9 w-9 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-glow;
+  }
+
+  /* --- Buttons ----------------------------------------------------------- */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-glow hover:bg-brand-700 hover:-translate-y-0.5
+      active:translate-y-0 active:bg-brand-800;
+  }
+
+  .btn-festive {
+    @apply btn bg-festive-gradient text-white shadow-festive hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply btn border border-brand-200 bg-white text-brand-700 hover:border-brand-300 hover:bg-brand-50;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-600 hover:bg-brand-50 hover:text-brand-700;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger-500 text-white hover:bg-danger-600;
+  }
+
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-500 transition-colors
+      hover:bg-brand-50 hover:text-brand-700;
+  }
+
+  /* --- Forms ------------------------------------------------------------- */
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-700;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-brand-100 bg-white px-3.5 py-2.5 text-sm text-ink-800
+      placeholder:text-ink-400 transition-all duration-200
+      hover:border-brand-200 focus:border-brand-400 focus:ring-4 focus:ring-brand-100 focus:outline-none;
+  }
+
+  .input-error {
+    @apply border-danger-500 focus:border-danger-500 focus:ring-danger-100;
+  }
+
+  .field-error {
+    @apply mt-1.5 flex items-center gap-1 text-xs font-medium text-danger-600;
+  }
+
+  /* --- Chips / badges ---------------------------------------------------- */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+
+  /* --- Skeleton ---------------------------------------------------------- */
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-brand-100/70;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent;
+    animation: shimmer 1.6s infinite;
+  }
+
+  /* --- Misc -------------------------------------------------------------- */
+  .divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-brand-100 to-transparent;
+  }
+
+  .glass-nav {
+    @apply border-b border-white/60 bg-white/80 backdrop-blur-xl;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .grid-auto-fill {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  /* Festive gradient text */
+  .text-festive-gradient {
+    background: linear-gradient(120deg, #e11d52 0%, #a855f7 60%, #f97316 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Decorative floating balloon */
+  .balloon {
+    @apply absolute rounded-full opacity-80 blur-[1px];
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  }
+
+  /* Confetti dots */
+  .confetti-dot {
+    @apply absolute h-2 w-2 rounded-full;
+  }
+
+  /* Premium party-card hover lift */
+  .party-card {
+    @apply relative overflow-hidden rounded-3xl border border-festive-100 bg-white p-6 transition-all duration-300;
+  }
+  .party-card:hover {
+    @apply -translate-y-1.5 shadow-festive-lg border-festive-200;
+  }
+
+  /* Floating category chip around the hero */
+  .hero-chip {
+    @apply absolute z-20 flex items-center gap-2 rounded-2xl border border-white/70 bg-white/90 px-4 py-2.5 text-sm font-bold text-ink-800 shadow-card backdrop-blur-md transition-transform duration-300 hover:scale-105;
+  }
+
+  /* Polaroid-style tilted photo */
+  .polaroid {
+    @apply rounded-lg bg-white p-2 shadow-card;
+  }
+
+  /* --- Motion & celebration helpers -------------------------------------- */
+
+  /* Scroll-reveal: hidden until the parent section is marked revealed.
+     Uses the standalone `translate` property so it never clashes with the
+     `transform`-based hover lifts on cards. */
+  .reveal {
+    opacity: 0;
+    translate: 0 26px;
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, translate;
+  }
+  .is-revealed .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* Soft animated colour blob behind the hero */
+  .aurora-blob {
+    @apply pointer-events-none absolute rounded-full blur-3xl;
+  }
+
+  /* Infinite marquee strip (row must be duplicated inside the track) */
+  .marquee-track {
+    @apply flex w-max items-center gap-3 animate-marquee;
+  }
+  .marquee-mask:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Sweeping light on hover for buttons / premium cards */
+  .sheen::after {
+    content: '';
+    @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-festive-sheen opacity-0;
+  }
+  .sheen:hover::after {
+    @apply animate-shine opacity-100;
+  }
+}
+
+/* Recharts focus outlines inside charts can be noisy */
+
+.recharts-wrapper svg:focus {
+  outline: none;
+}
+
+/* Celebration confetti pieces spawned from the hero on load.
+   Written as plain CSS so the keyframes are never purged. */
+@keyframes confetti-burst {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) rotate(var(--rot, 360deg)) scale(0.35);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  z-index: 60;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: confetti-burst 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    translate: 0 0 !important;
+    transition: none !important;
+  }
+  .confetti-piece {
+    display: none;
+  }
+}
+
