@@ -105,6 +105,7 @@ PORT=5000
 
 # Option A — real database (recommended)
 MONGODB_URI=mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/splitease?retryWrites=true&w=majority
+# (`MONGO_URI` is accepted as an alias for the line above.)
 
 # Option B — throwaway in-memory database (no install; data resets on restart)
 ENABLE_MEMORY_DB=false
@@ -192,8 +193,28 @@ Base URL: `/api` (auth via `Authorization: Bearer <token>`)
 | GET    | `/parties/:id/analytics`                              | Per-party analytics            |
 | GET    | `/analytics/overview`                                 | Cross-party analytics          |
 
+### Week 2 simple API (flat people + expenses)
+
+A self-contained, un-authenticated API matching the Week 2 brief — flat `Person` and
+`Expense` data that survives a refresh. Testable directly in Postman (no token needed).
+
+| Method | Endpoint              | Purpose                                   | Success |
+| ------ | --------------------- | ----------------------------------------- | ------- |
+| GET    | `/people`             | List all people                           | 200     |
+| POST   | `/people`             | Add a person — body `{ name }` (dup → 400)| 201     |
+| DELETE | `/people/:id`         | Delete a person **and** their expenses    | 200     |
+| GET    | `/expenses`           | List all expenses, newest first           | 200     |
+| POST   | `/expenses`           | Add an expense — body `{ description, amount, paidBy }` | 201 |
+| PUT    | `/expenses/:id`       | Edit an expense                           | 200     |
+| DELETE | `/expenses/:id`       | Delete an expense                         | 200     |
+
+`paidBy` is a person's name and must reference an existing person. Bad input (missing
+description, amount ≤ 0, unknown person, duplicate/invalid name) returns **400**; an
+unknown id returns **404**.
+
 **Authorization:** a user can only access parties they created or were added to. Mutating
-operations are restricted to the party host.
+operations are restricted to the party host. (The Week 2 `/people` and `/expenses` routes
+above are intentionally open, per the assignment.)
 
 ---
 
@@ -218,7 +239,7 @@ npm test
 
 The suite runs against an in-memory MongoDB and covers authentication, party CRUD &
 authorization, expense creation (equal + custom splits and validation), balance and
-settlement engines, and settlement endpoints.
+settlement engines, settlement endpoints, and the Week 2 flat people/expenses API.
 
 ---
 

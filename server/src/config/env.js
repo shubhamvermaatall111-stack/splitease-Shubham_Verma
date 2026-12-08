@@ -15,6 +15,8 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(5000),
   MONGODB_URI: z.string().trim().optional(),
+  // Week 2 spec names this MONGO_URI; accepted as an alias for MONGODB_URI.
+  MONGO_URI: z.string().trim().optional(),
   ENABLE_MEMORY_DB: booleanFromString,
   JWT_SECRET: z.string().min(16, 'JWT_SECRET must be at least 16 characters').default('splitease-dev-secret-change-me-please'),
   JWT_EXPIRES_IN: z.string().default('7d'),
@@ -32,6 +34,9 @@ if (!parsed.success) {
   console.error(JSON.stringify(parsed.error.flatten().fieldErrors, null, 2));
   process.exit(1);
 }
+
+// MONGO_URI is an accepted alias for MONGODB_URI (either name works in .env).
+parsed.data.MONGODB_URI = parsed.data.MONGODB_URI || parsed.data.MONGO_URI;
 
 export const env = parsed.data;
 
