@@ -9,7 +9,9 @@ let memoryServer = null;
  * an in-memory MongoDB so the API can run for a quick local demo.
  */
 export async function connectDB() {
-  let uri = env.MONGODB_URI;
+  // Tests always use a throwaway in-memory database: they must never touch a
+  // configured cluster (or depend on its current contents).
+  let uri = isTest ? null : env.MONGODB_URI;
 
   if (!uri && (env.ENABLE_MEMORY_DB || isTest)) {
     const { MongoMemoryServer } = await import('mongodb-memory-server');
