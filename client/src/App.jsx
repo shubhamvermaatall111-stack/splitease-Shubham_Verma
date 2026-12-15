@@ -12,6 +12,8 @@ import Participants from './pages/Participants.jsx';
 import Expenses from './pages/Expenses.jsx';
 import Settlements from './pages/Settlements.jsx';
 import PartyAnalytics from './pages/PartyAnalytics.jsx';
+import Groups from './pages/Groups.jsx';
+import GroupExpenses from './pages/GroupExpenses.jsx';
 import Analytics from './pages/Analytics.jsx';
 import Profile from './pages/Profile.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -56,6 +58,8 @@ export default function App() {
         <Route path="parties/:partyId/expenses" element={<Expenses />} />
         <Route path="parties/:partyId/settlements" element={<Settlements />} />
         <Route path="parties/:partyId/analytics" element={<PartyAnalytics />} />
+        <Route path="groups" element={<Groups />} />
+        <Route path="groups/:groupId/expenses" element={<GroupExpenses />} />
       </Route>
 
       <Route path="/dashboard" element={<Navigate to="/app" replace />} />

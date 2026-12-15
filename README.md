@@ -12,6 +12,7 @@ and the simplest way to settle up — all on a clean purple-and-lavender dashboa
 ## Features
 
 - **Auth** — register, log in, JWT-protected sessions, profile & password management.
+- **Groups** — Week 3: each user owns private groups (2–6 members) with their own expenses.
 - **Parties** — create birthday parties with a theme, date, currency and cover gradient.
 - **Participants** — add friends/guests, track invite status and re-assign avatars.
 - **Expenses** — log cake, food, drinks, decorations, gifts, venue, entertainment and more.
@@ -60,7 +61,7 @@ splitease-Shubham_Verma/
         ├── config/          # env validation, db connection
         ├── controllers/     # request handlers
         ├── middleware/      # auth, validation, error handling
-        ├── models/          # User, Party, Participant, Expense, Settlement
+        ├── models/          # User, Group, GroupExpense, Party, Participant, Expense, Settlement
         ├── routes/          # route definitions
         ├── services/        # split, balance, party, analytics engines
         ├── utils/           # money, jwt, ApiError
@@ -183,6 +184,9 @@ Base URL: `/api` (auth via `Authorization: Bearer <token>`)
 | POST   | `/auth/login`                                         | Log in, receive a JWT          |
 | GET    | `/auth/me`                                            | Current user                   |
 | PATCH  | `/users/me` · `/users/me/password`                    | Update profile / password      |
+| GET    | `/groups`                                             | List your private groups       |
+| POST   | `/groups`                                             | Create a group `{ name, members }` |
+| GET    | `/groups/:id/expenses` · POST · PUT · DELETE          | Manage a group's expenses      |
 | GET    | `/parties`                                            | List accessible parties        |
 | POST   | `/parties`                                            | Create a party                 |
 | GET    | `/parties/:id`                                        | Party snapshot (balances, etc.)|
@@ -193,28 +197,28 @@ Base URL: `/api` (auth via `Authorization: Bearer <token>`)
 | GET    | `/parties/:id/analytics`                              | Per-party analytics            |
 | GET    | `/analytics/overview`                                 | Cross-party analytics          |
 
-### Week 2 simple API (flat people + expenses)
+### Week 3 — Groups API
 
-A self-contained, un-authenticated API matching the Week 2 brief — flat `Person` and
-`Expense` data that survives a refresh. Testable directly in Postman (no token needed).
+Each user owns private groups (2–6 members, stored as a list of names) with their own
+expenses. Every route below requires a token (`Authorization: Bearer <token>`).
 
-| Method | Endpoint              | Purpose                                   | Success |
-| ------ | --------------------- | ----------------------------------------- | ------- |
-| GET    | `/people`             | List all people                           | 200     |
-| POST   | `/people`             | Add a person — body `{ name }` (dup → 400)| 201     |
-| DELETE | `/people/:id`         | Delete a person **and** their expenses    | 200     |
-| GET    | `/expenses`           | List all expenses, newest first           | 200     |
-| POST   | `/expenses`           | Add an expense — body `{ description, amount, paidBy }` | 201 |
-| PUT    | `/expenses/:id`       | Edit an expense                           | 200     |
-| DELETE | `/expenses/:id`       | Delete an expense                         | 200     |
+| Method | Endpoint                            | Purpose                                                          | Success |
+| ------ | ----------------------------------- | ---------------------------------------------------------------- | ------- |
+| GET    | `/groups`                           | List only your groups                                            | 200     |
+| POST   | `/groups`                           | Create a group — body `{ name, members }` (2–6 names)            | 201     |
+| DELETE | `/groups/:id`                       | Delete a group **and** all of its expenses                       | 200     |
+| GET    | `/groups/:id/expenses`              | List a group's expenses                                          | 200     |
+| POST   | `/groups/:id/expenses`              | Add an expense — `{ description, amount, paidBy }`; `paidBy` must be a member | 201 |
+| PUT    | `/groups/:id/expenses/:expenseId`   | Edit an expense                                                  | 200     |
+| DELETE | `/groups/:id/expenses/:expenseId`   | Delete an expense                                                | 200     |
 
-`paidBy` is a person's name and must reference an existing person. Bad input (missing
-description, amount ≤ 0, unknown person, duplicate/invalid name) returns **400**; an
-unknown id returns **404**.
+Use **401** when the token is missing or invalid and **400** for bad input. A group that
+does not exist **or belongs to another user** returns **404**, so a user cannot even tell
+that someone else's group exists.
 
-**Authorization:** a user can only access parties they created or were added to. Mutating
-operations are restricted to the party host. (The Week 2 `/people` and `/expenses` routes
-above are intentionally open, per the assignment.)
+**Authorization:** parties are accessible to their creator and members, and mutating
+operations are restricted to the party host. Groups and their expenses are private to their
+owner.
 
 ---
 
@@ -239,7 +243,8 @@ npm test
 
 The suite runs against an in-memory MongoDB and covers authentication, party CRUD &
 authorization, expense creation (equal + custom splits and validation), balance and
-settlement engines, settlement endpoints, and the Week 2 flat people/expenses API.
+settlement engines, settlement endpoints, and the Week 3 groups API (ownership isolation,
+401 for missing tokens and 404 for another user's group).
 
 ---
 

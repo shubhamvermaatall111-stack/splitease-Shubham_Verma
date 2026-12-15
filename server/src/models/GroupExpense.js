@@ -1,15 +1,18 @@
 import mongoose from 'mongoose';
 
 /**
- * Week 2 "Expense" model — a flat expense (description, amount, paidBy, date)
- * backing the simple /api/expenses routes.
- *
- * Registered as `SimpleExpense` and stored in the `simple_expenses` collection
- * so it can coexist with the party-scoped `Expense` model without a Mongoose
- * model-name/collection collision.
+ * Week 3 "GroupExpense" — an expense that belongs to a single group.
+ * `paidBy` is a plain member name and must match one of the group's members
+ * (enforced by the controller).
  */
-const simpleExpenseSchema = new mongoose.Schema(
+const groupExpenseSchema = new mongoose.Schema(
   {
+    group: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Group',
+      required: true,
+      index: true,
+    },
     description: {
       type: String,
       required: [true, 'Description is required'],
@@ -24,7 +27,6 @@ const simpleExpenseSchema = new mongoose.Schema(
         message: 'Amount must be greater than 0',
       },
     },
-    // Stored as the person's name (the canonical `Person.name`).
     paidBy: {
       type: String,
       required: [true, 'paidBy is required'],
@@ -35,6 +37,6 @@ const simpleExpenseSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-simpleExpenseSchema.index({ date: -1 });
+groupExpenseSchema.index({ group: 1, date: -1 });
 
-export const SimpleExpense = mongoose.model('SimpleExpense', simpleExpenseSchema, 'simple_expenses');
+export const GroupExpense = mongoose.model('GroupExpense', groupExpenseSchema, 'group_expenses');

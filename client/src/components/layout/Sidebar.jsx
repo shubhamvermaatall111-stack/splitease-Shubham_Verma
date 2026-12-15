@@ -1,11 +1,12 @@
 import { NavLink, Link } from 'react-router-dom';
 import clsx from 'clsx';
-import { LayoutDashboard, ChartPie, Settings, LogOut, Plus, PartyPopper, X } from 'lucide-react';
+import { LayoutDashboard, ChartPie, Settings, LogOut, Plus, PartyPopper, Users, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { Avatar } from '../ui/index.js';
 
 const NAV_ITEMS = [
   { to: '/app', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/app/groups', label: 'Groups', icon: Users },
   { to: '/app/analytics', label: 'Analytics', icon: ChartPie },
   { to: '/app/profile', label: 'Profile & Settings', icon: Settings },
 ];
